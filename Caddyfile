@@ -1,0 +1,14 @@
+# AetherScribe Production Caddyfile
+# Replace yourdomain.com with your actual domain
+aetherscribe.yourdomain.com {
+    reverse_proxy backend:8000
+    tls {
+        # For custom domain with Let's Encrypt (DNS challenge if needed)
+        # dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+    }
+}
+
+# Or for Tailscale MagicDNS / local access
+:80 {
+    reverse_proxy backend:8000
+}
